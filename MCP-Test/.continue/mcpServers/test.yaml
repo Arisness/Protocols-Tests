@@ -1,0 +1,9 @@
+# .continue/mcpServers/hola-mundo.yaml
+name: test-server
+version: 1.0.0
+schema: v1
+mcpServers:
+  - name: Hola Mundo
+    command: node
+    args:
+      - /home/arisness/Desktop/git/MCP-Test/src/server.ts

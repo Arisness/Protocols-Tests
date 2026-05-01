@@ -1,0 +1,11 @@
+{
+  "name": "ftp-project",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ftp-srv-esm": "^1.0.0"
+  }
+}

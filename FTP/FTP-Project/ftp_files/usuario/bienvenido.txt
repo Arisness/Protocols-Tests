@@ -1,0 +1,3 @@
+Bienvenido a tu espacio FTP
+Directorio: /home/arisness/Desktop/git/FTP-Project/ftp_files/usuario
+Fecha: 2/20/2026, 11:57:02 AM

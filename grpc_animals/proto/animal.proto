@@ -1,0 +1,71 @@
+// protoc --go_out=./ --go_opt=module=grpc_animals     --go-grpc_out=./ --go-grpc_opt=module=grpc_animals     --proto_path=.     --proto_path=$PROTO_PATH     proto/animal.proto
+syntax = "proto3";
+
+package animal;
+
+option go_package = "grpc_animals/gen;animal";
+
+service AnimalService {
+    rpc CreateAnimal(CreateAnimalRequest) returns (AnimalResponse) {}
+    
+    rpc GetAnimal(GetAnimalRequest) returns (AnimalResponse) {}
+    
+    rpc ListAnimals(ListAnimalsRequest) returns (ListAnimalsResponse) {}
+    
+    rpc UpdateAnimal(UpdateAnimalRequest) returns (AnimalResponse) {}
+    
+    rpc DeleteAnimal(DeleteAnimalRequest) returns (DeleteAnimalResponse) {}
+}
+
+message Animal {
+    int32 id = 1;
+    string name = 2;
+    string species = 3;
+    string breed = 4;
+}
+
+// Create
+message CreateAnimalRequest {
+    string name = 1;
+    string species = 2;
+    string breed = 3;
+}
+
+message AnimalResponse {
+    Animal animal = 1;
+}
+
+// Get
+message GetAnimalRequest {
+    int32 id = 1;
+}
+
+// List
+message ListAnimalsRequest {
+    // Podríamos añadir paginación después
+    int32 page = 1;
+    int32 page_size = 2;
+}
+
+message ListAnimalsResponse {
+    repeated Animal animals = 1;
+    int32 total_count = 2;
+}
+
+// Update
+message UpdateAnimalRequest {
+    int32 id = 1;
+    string name = 2;
+    string species = 3;
+    string breed = 4;
+}
+
+// Delete
+message DeleteAnimalRequest {
+    int32 id = 1;
+}
+
+message DeleteAnimalResponse {
+    bool success = 1;
+    string message = 2;
+}
